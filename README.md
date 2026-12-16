@@ -10,7 +10,7 @@
 ![Jupyter](https://img.shields.io/badge/Jupyter-F97316?logo=jupyter&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%7C%20Power%20Query-7C3AED)
 
-**Quick links:** [Interactive website](website/) · [Notebook](notebooks/Supplement_Sales_Analysis.ipynb) · [Power BI project](powerbi/) · [DAX measures](powerbi/DAX_Measures.md) · [Cleaned data](data/processed/supplement_sales_clean.csv) · [Raw data](data/raw/Supplement_Sales_Weekly_Expanded.csv)
+**Quick links:** [Live website](https://wellness-supplements-sales-analysis.vercel.app) · [Website code](website/) · [Notebook](notebooks/Supplement_Sales_Analysis.ipynb) · [Power BI project](powerbi/) · [DAX measures](powerbi/DAX_Measures.md) · [Cleaned data](data/processed/supplement_sales_clean.csv) · [Raw data](data/raw/Supplement_Sales_Weekly_Expanded.csv)
 
 ![Executive Overview](images/dashboard_01_executive_overview.jpg)
 
@@ -365,7 +365,7 @@ Running all cells re-creates the files in `data/processed/`.
 The theme (`powerbi/theme/`) and page backgrounds (`powerbi/backgrounds/`) are also provided separately, in case you want to restyle or rebuild a page.
 
 ### Interactive website
-The site in `website/public/` is plain static files. Open it with any local server (`cd website/public && python -m http.server 8000`) or deploy the `website` folder on Vercel. See [website/README.md](website/README.md).
+The site in `website/public/` is plain static files. Open it with any local server (`cd website/public && python -m http.server 8000`) or deploy the repository on Vercel. Live version: https://wellness-supplements-sales-analysis.vercel.app See [website/README.md](website/README.md).
 
 ---
 

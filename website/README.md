@@ -1,5 +1,7 @@
 # Website: scroll-driven story of the analysis
 
+**Live:** https://wellness-supplements-sales-analysis.vercel.app
+
 A one-page animated site that walks through this project's findings. 274 weeks of sales are shown as 3D capsules that reshape as you scroll: a revenue ribbon, seasonal tree rings, a discount "sunflower" with the leaked slice pulled out, and platform and country clusters. Masked 2D charts, scroll-filled text and buttons (section dock, chart tabs, discount-cap simulator, product filters, gallery controls, Pause 3D) sit on top.
 
 ## What is in this folder
