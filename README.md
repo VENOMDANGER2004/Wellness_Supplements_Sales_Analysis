@@ -10,7 +10,7 @@
 ![Jupyter](https://img.shields.io/badge/Jupyter-F97316?logo=jupyter&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%7C%20Power%20Query-7C3AED)
 
-**Quick links:** [Notebook](notebooks/Supplement_Sales_Analysis.ipynb) · [Power BI project](powerbi/) · [DAX measures](powerbi/DAX_Measures.md) · [Cleaned data](data/processed/supplement_sales_clean.csv) · [Raw data](data/raw/Supplement_Sales_Weekly_Expanded.csv)
+**Quick links:** [Interactive website](website/) · [Notebook](notebooks/Supplement_Sales_Analysis.ipynb) · [Power BI project](powerbi/) · [DAX measures](powerbi/DAX_Measures.md) · [Cleaned data](data/processed/supplement_sales_clean.csv) · [Raw data](data/raw/Supplement_Sales_Weekly_Expanded.csv)
 
 ![Executive Overview](images/dashboard_01_executive_overview.jpg)
 
@@ -173,7 +173,8 @@ Welness_Supplements_Sales_Analysis/
 │   ├── DAX_Measures.md                                # every measure with its formula
 │   ├── theme/WellnessTealOrangeTheme.json             # importable Power BI theme
 │   └── backgrounds/                                   # page background designs
-└── images/                                            # dashboard, notebook and palette images
+├── images/                                            # dashboard, notebook and palette images
+└── website/                                           # scroll-driven 3D/2D story site (static, Vercel-ready)
 ```
 
 ---
@@ -362,6 +363,9 @@ Running all cells re-creates the files in `data/processed/`.
 6. To get a single-file copy, use **File > Save as** and choose the `.pbix` file type.
 
 The theme (`powerbi/theme/`) and page backgrounds (`powerbi/backgrounds/`) are also provided separately, in case you want to restyle or rebuild a page.
+
+### Interactive website
+The site in `website/public/` is plain static files. Open it with any local server (`cd website/public && python -m http.server 8000`) or deploy the `website` folder on Vercel. See [website/README.md](website/README.md).
 
 ---
 

@@ -1,0 +1,207 @@
+<body>
+<div id="pre" aria-hidden="true"><div class="pre-in"><div class="pre-cap"><i id="pre-fill"></i></div><b id="pre-n">0</b></div></div>
+<div class="bgfx"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="prog"></div>
+<header class="nav">
+  <a class="logo" href="#hero" data-go="#hero" aria-label="Back to top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-40 20 20)"><rect x="4" y="12" width="32" height="16" rx="8" fill="#14b8a6"/><path d="M20 12h8a8 8 0 0 1 0 16h-8z" fill="#f97316"/></g></svg>
+    <span>Supplement sales intelligence</span>
+  </a>
+  <div class="flex items-center gap-3">
+    <label class="tg"><span>Pause 3D</span><input id="pause" type="checkbox" class="toggle toggle-sm toggle-accent" aria-label="Pause 3D motion"></label>
+    <a class="btn btn-sm btn-outline border-white/30 text-white min-h-[44px] gh" href="https://github.com/VENOMDANGER2004/Wellness_Supplements_Sales_Analysis" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<nav class="dock" aria-label="Sections" id="dock">
+  <button data-go="#hero" class="tooltip tooltip-top" data-tip="Start" aria-label="Start"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></button>
+  <button data-go="#steady" class="tooltip tooltip-top" data-tip="Trend" aria-label="Trend"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg></button>
+  <button data-go="#seasons" class="tooltip tooltip-top" data-tip="Seasons" aria-label="Seasons"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></button>
+  <button data-go="#leak" class="tooltip tooltip-top" data-tip="Discounts" aria-label="Discounts"><svg viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></button>
+  <button data-go="#products" class="tooltip tooltip-top" data-tip="Products" aria-label="Products"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
+  <button data-go="#channels" class="tooltip tooltip-top" data-tip="Channels" aria-label="Channels"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg></button>
+  <button data-go="#moves" class="tooltip tooltip-top" data-tip="Actions" aria-label="Actions"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</nav>
+
+<main>
+<section id="hero" class="hero" data-sc="0">
+  <div class="spot"></div>
+  <div class="wrap hero-in">
+    <div class="chips" data-hero>
+      <span class="badge badge-outline">Jan 2020 to Mar 2025</span>
+      <span class="badge badge-outline">Amazon, Walmart, iHerb</span>
+      <span class="badge badge-outline">USA, UK, Canada</span>
+    </div>
+    <h1 id="h1">Discounts don't sell more supplements.</h1>
+    <p class="lead" data-hero>Every capsule behind this page is one week of sales. Scroll through 274 weeks, 16 products and $22.91M of gross revenue to see where the money went.</p>
+    <div class="cta" data-hero>
+      <button class="btn btn-glow" data-go="#scale">Start scrolling</button>
+      <a class="btn btn-outline border-white/40 text-white" href="https://github.com/VENOMDANGER2004/Wellness_Supplements_Sales_Analysis" target="_blank" rel="noopener">View the repo</a>
+    </div>
+  </div>
+  <div class="hint" aria-hidden="true"><i></i>Scroll</div>
+</section>
+
+<section id="scale" class="band white" data-sc="0" data-op="1">
+  <div class="rows" aria-hidden="true">
+    <div class="row a">274 weeks · 16 products · 3 marketplaces · 3 countries · 274 weeks · 16 products ·</div>
+    <div class="row b">$22.91M gross · $20.07M net · 658K units · $22.91M gross · $20.07M net ·</div>
+  </div>
+  <div class="wrap">
+    <p class="gen" id="gen">Sixteen supplements in ten categories, sold on three marketplaces in three countries, every week from January 2020 to March 2025.</p>
+    <div class="tiles">
+      <div class="stat tile"><div class="stat-title">Gross revenue</div><div class="stat-value"><span class="cnt" data-to="22.91" data-d="2" data-pre="$" data-suf="M">$22.91M</span></div><div class="stat-desc">Units sold times list price, before discounts</div></div>
+      <div class="stat tile"><div class="stat-title">Net revenue</div><div class="stat-value"><span class="cnt" data-to="20.07" data-d="2" data-pre="$" data-suf="M">$20.07M</span></div><div class="stat-desc">After $2.84M of discounts</div></div>
+      <div class="stat tile"><div class="stat-title">Units sold</div><div class="stat-value"><span class="cnt" data-to="658" data-d="0" data-suf="K">658K</span></div><div class="stat-desc">658,478 across 4,384 weekly rows</div></div>
+      <div class="stat tile"><div class="stat-title">Average week</div><div class="stat-value"><span class="cnt" data-to="83.6" data-d="1" data-pre="$" data-suf="K">$83.6K</span></div><div class="stat-desc">Gross revenue, 274 weeks</div></div>
+      <div class="stat tile or"><div class="stat-title">Average discount</div><div class="stat-value"><span class="cnt" data-to="12.4" data-d="1" data-suf="%">12.4%</span></div><div class="stat-desc">Of gross revenue handed back</div></div>
+      <div class="stat tile"><div class="stat-title">Return rate</div><div class="stat-value"><span class="cnt" data-to="1.02" data-d="2" data-suf="%">1.02%</span></div><div class="stat-desc">Of units sold</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="steady" class="scene" data-sc="1" style="--h:250svh"><div class="pin">
+  <div class="panel pa glass card">
+    <h2>Steady, not growing.</h2>
+    <p>Weekly gross revenue hovers around <b>$83.6K</b> for 274 weeks. The trend line adds $1.9 a week, which is not significant (p = 0.78).</p>
+    <p class="note">The capsules above are one per week, placed by that week's revenue.</p>
+  </div>
+  <div class="panel pb glass card">
+    <h3>Momentum softened</h3>
+    <p>Average weekly revenue by year, with the change on the year before.</p>
+    <div class="yb-wrap" id="yb"></div>
+    <p class="note" style="margin-top:12px">2025 covers January to March only. Run-rate is normalised per week, so the 53-week 2024 is comparable.</p>
+  </div>
+</div></section>
+
+<section id="seasons" class="scene r" data-sc="2" style="--h:250svh"><div class="pin">
+  <div class="panel pa glass card">
+    <h2>Mild seasons, real rings.</h2>
+    <p>The same weeks wrapped into tree rings: one ring per year, one turn per calendar year, pushed out in strong months and pulled in during weak ones.</p>
+    <p>December (+4.8%) and June (+4.0%) lead. November (-4.8%) and April (-4.0%) trail. The pattern is mild but real (Kruskal-Wallis p = 0.016).</p>
+  </div>
+  <div class="panel pb glass card wide">
+    <h3>Demand by month vs an average week</h3>
+    <svg id="rad" viewBox="0 0 440 440" role="img" aria-label="Radial chart of seasonality by month"></svg>
+    <p class="note" style="text-align:center">Bars point outward above average and inward below it.</p>
+  </div>
+</div></section>
+
+<section id="leak" class="scene" data-sc="3" style="--h:250svh"><div class="pin">
+  <div class="panel pa glass card">
+    <h2>$2.84M handed back.</h2>
+    <div class="big"><span class="cnt" data-to="12.4" data-d="1" data-suf="%">12.4%</span></div>
+    <p>of gross revenue went out as discounts. The 34 orange capsules are that share of the 274.</p>
+    <div class="gn" aria-hidden="true"><i></i></div>
+    <div class="gn-l"><span>Net $20.07M</span><span>Discounts $2.84M</span></div>
+  </div>
+  <div class="panel pb glass card">
+    <h3>The deeper the discount, the bigger the giveaway</h3>
+    <p>Discount dollars given away, by discount band.</p>
+    <div class="cb" id="cb"></div>
+  </div>
+</div></section>
+
+<section id="proof" class="band or" data-sc="3" data-op="1">
+  <div class="wrap">
+    <h2 data-split>The same 150 units, every time.</h2>
+    <div class="proof">
+      <div class="panelb" id="ubox">
+        <div class="tabs tabs-boxed" role="tablist"><button class="tab tab-active" data-k="d" role="tab">Discount band</button><button class="tab" data-k="p" role="tab">Price band</button></div>
+        <div class="ub" id="ub"></div>
+        <div class="ul" id="ul"></div>
+        <span class="pill">Units per listing, weekly</span><span class="pill" id="stat1">p = 0.54</span><span class="pill" id="stat2">r = -0.01</span>
+      </div>
+      <div class="panelb">
+        <h3>What if discounts were capped?</h3>
+        <p class="note" style="margin-top:8px">Cap discounts at</p>
+        <div class="sim-n"><span id="capv">15</span>%</div>
+        <input id="cap" type="range" min="0" max="25" step="1" value="15" class="range range-accent" aria-label="Discount cap in percent">
+        <div class="pre"><button class="btn btn-sm2 btn-outline border-white/30 text-white" data-c="10">10%</button><button class="btn btn-sm2 btn-outline border-white/30 text-white" data-c="15">15%</button><button class="btn btn-sm2 btn-outline border-white/30 text-white" data-c="20">20%</button></div>
+        <div class="sim-n" id="kept">+$0.45M</div>
+        <p id="keptp" class="note">more net revenue (+2.2%)</p>
+        <div class="meter"><i id="meter"></i></div>
+        <p class="note">Share of the $2.84M given away that a cap would have kept. Assumes units stay flat, as the data shows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="band" data-sc="4" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="sec-h"><h2 data-split>No hero product. Just a very even shelf.</h2><p class="lead" style="margin:0">Every category earns $1.40M to $1.46M per product. Vitamin and Mineral lead only because they stock three products each.</p></div>
+  </div>
+  <div class="mq" id="mq1" aria-hidden="true"><div></div></div>
+  <div class="mq rev" id="mq2" aria-hidden="true"><div></div></div>
+  <div class="wrap">
+    <div class="join" role="group" aria-label="Filter by growth"><button class="btn join-item on" data-f="all">All 16</button><button class="btn join-item" data-f="up">Growing</button><button class="btn join-item" data-f="dn">Declining</button></div>
+    <p class="note" style="margin-top:10px;color:var(--mute)">Revenue in $M, 2020 to Mar 2025. Chip shows 2020 to 2024 CAGR, per week.</p>
+    <div class="pl" id="pl"></div>
+    <div class="facts">
+      <div class="fact glass"><b>32.1%</b><p>of revenue comes from the top 5 products.</p></div>
+      <div class="fact glass"><b>13 of 16</b><p>products are needed to reach 80% of revenue.</p></div>
+      <div class="fact glass"><b>+2.7%</b><p>Fish Oil leads growth. Pre-Workout falls fastest at -4.6%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="channels" class="scene r" data-sc="5" style="--h:200svh"><div class="pin">
+  <div class="panel glass card wide">
+    <h2 style="font-size:clamp(26px,3.6vw,46px)">Three even channels.</h2>
+    <p>No platform or country wins. Each holds 32 to 34% of revenue and the gaps are not statistically significant (p &gt; 0.3). The 274 capsules now split 94, 92 and 88 to match.</p>
+    <div class="tabs tabs-boxed" role="tablist" style="margin-top:16px"><button class="tab tab-active" data-m="0" role="tab">Platform</button><button class="tab" data-m="1" role="tab">Country</button></div>
+    <div class="donut"><svg id="don" viewBox="0 0 200 200" role="img" aria-label="Revenue share donut"></svg><div class="lg" id="lg"></div></div>
+    <details class="mxd" id="mxd" open><summary>Country by platform, $M</summary><div class="mx" id="mx"></div></details>
+  </div>
+</div></section>
+
+<section id="gallery" class="gal" data-sc="6">
+  <div class="sec-h"><h2 data-split>Five dashboard pages, one story.</h2><p class="lead" style="margin:0">The Power BI report behind the numbers, with four synced slicers and cross-filtering on every page.</p></div>
+  <div class="gt" id="gt">
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 1 · Executive Overview</div></div><div class="im"><img src="img/d1.webp" alt="Executive overview dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Executive overview</h3><p>How big is the business and is it growing?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 2 · Trends and seasonality</div></div><div class="im"><img src="img/d2.webp" alt="Trends and seasonality dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Trends and seasonality</h3><p>When does demand peak?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 3 · Product and category</div></div><div class="im"><img src="img/d3.webp" alt="Product and category dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Product and category</h3><p>What drives revenue?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 4 · Platform and country</div></div><div class="im"><img src="img/d4.webp" alt="Platform and country dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Platform and country</h3><p>Which channel performs best?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 5 · Pricing, discounts and returns</div></div><div class="im"><img src="img/d5.webp" alt="Pricing, discounts and returns dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Pricing, discounts and returns</h3><p>Do discounts pay off?</p></article>
+  </div>
+  <div class="gb"><button class="btn btn-outline border-white/30 text-white" id="gprev" aria-label="Previous page">&larr;</button><button class="btn btn-outline border-white/30 text-white" id="gnext" aria-label="Next page">&rarr;</button></div>
+</section>
+
+<section id="moves" class="band" data-sc="6">
+  <div class="wrap">
+    <div class="sec-h"><h2 data-split>Six moves, in order.</h2></div>
+    <div class="mv-wrap">
+      <article class="mv" style="--i:0"><div class="pn">1</div><div><h3>Cap discounts at 10 to 15%</h3><p style="margin-top:10px">Swap blanket discounts for targeted, A/B-tested promotions.</p></div><span class="imp">+$0.45M (+2.2%) net revenue at a 15% cap, +$1.01M (+5.0%) at 10%, if volumes stay flat</span></article>
+      <article class="mv" style="--i:1"><div class="pn">2</div><div><h3>Test small price increases</h3><p style="margin-top:10px">Start with top sellers such as Biotin, Zinc and Fish Oil. Demand showed no price sensitivity across $10 to $60.</p></div><span class="imp">Higher revenue per unit</span></article>
+      <article class="mv" style="--i:2"><div class="pn">3</div><div><h3>Grow through assortment</h3><p style="margin-top:10px">Add products to the growing lines (Omega, Fat Burner, Hydration) and review the shrinking Performance range.</p></div><span class="imp">New revenue streams, about $1.4M per product</span></article>
+      <article class="mv" style="--i:3"><div class="pn">4</div><div><h3>Plan for seasonality</h3><p style="margin-top:10px">Build stock and campaigns for the June and December peaks. Promote in November, January and April.</p></div><span class="imp">Fewer stock-outs, steadier weeks</span></article>
+      <article class="mv" style="--i:4"><div class="pn">5</div><div><h3>Keep the multi-channel strategy</h3><p style="margin-top:10px">Rebalance channel budgets every year toward the platform that leads.</p></div><span class="imp">Low channel risk</span></article>
+      <article class="mv" style="--i:5"><div class="pn">6</div><div><h3>Track the 2024 to 2025 slowdown</h3><p style="margin-top:10px">Watch the Run-Rate YoY KPI: 2023 +2.2%, 2024 -2.8%, Q1 2025 -5.9%.</p></div><span class="imp">Early warning before the decline grows</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="band or end" data-sc="6" data-op="1">
+  <div class="wrap">
+    <h2 class="xl" id="xl"><span>Cap it.</span><span>Then grow.</span></h2>
+    <div class="acts">
+      <a class="btn btn-d" href="https://github.com/VENOMDANGER2004/Wellness_Supplements_Sales_Analysis" target="_blank" rel="noopener">Open the repo</a>
+      <a class="btn btn-o" href="https://github.com/VENOMDANGER2004/Wellness_Supplements_Sales_Analysis/blob/main/notebooks/Supplement_Sales_Analysis.ipynb" target="_blank" rel="noopener">Notebook</a>
+      <a class="btn btn-o" href="https://github.com/VENOMDANGER2004/Wellness_Supplements_Sales_Analysis/blob/main/powerbi/DAX_Measures.md" target="_blank" rel="noopener">26 DAX measures</a>
+      <a class="btn btn-o" href="https://github.com/VENOMDANGER2004/Wellness_Supplements_Sales_Analysis/blob/main/data/processed/supplement_sales_clean.csv" target="_blank" rel="noopener">Clean data</a>
+      <button class="btn btn-o" data-go="#hero">Back to top</button>
+    </div>
+    <div class="lim"><b>Read the effect sizes with care.</b> The near-uniform prices, discounts, channel split and the absence of any price-volume link suggest the <a href="https://www.kaggle.com/datasets/zahidmughal2343/supplement-sales-data" target="_blank" rel="noopener">Kaggle dataset</a> is simulated. The workflow transfers to real sales data. The data also has no cost information, so profit cannot be measured.</div>
+    <p class="by">Analysis and dashboard by <b>Vaibhav Sharma</b>, B.E. Electronics and Communication Engineering (CS Minor), Thapar Institute of Engineering and Technology.</p>
+    <div class="tech"><span class="badge badge-outline">Python</span><span class="badge badge-outline">Pandas</span><span class="badge badge-outline">NumPy</span><span class="badge badge-outline">SciPy</span><span class="badge badge-outline">Matplotlib</span><span class="badge badge-outline">Power BI</span><span class="badge badge-outline">DAX</span><span class="badge badge-outline">Power Query</span></div>
+  </div>
+</section>
+</main>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/SplitText.min.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/three.min.js"></script>
+<script src="assets/data.js"></script>
+<script>

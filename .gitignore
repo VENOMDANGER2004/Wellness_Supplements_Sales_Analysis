@@ -11,3 +11,6 @@ Thumbs.db
 # Power BI project local files (not shared)
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Website build tools
+website/dev/node_modules/

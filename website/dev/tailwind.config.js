@@ -1,0 +1,3 @@
+// DaisyUI theme for the site. Build: npm run css (from this folder)
+const t={"primary":"#14b8a6","primary-content":"#032421","secondary":"#f97316","secondary-content":"#1a0b02","accent":"#5eead4","accent-content":"#032421","neutral":"#073b37","neutral-content":"#e9fbf7","base-100":"#04211f","base-200":"#052b28","base-300":"#073b37","base-content":"#e9fbf7","info":"#5eead4","success":"#22c55e","warning":"#f97316","error":"#f87171","color-scheme":"dark"};
+module.exports={content:{relative:true,files:["../src/*.html","../src/app.js"]},plugins:[require("daisyui")],daisyui:{themes:[{wellness:t},{dark:t},{light:t}],logs:false,base:false}};
