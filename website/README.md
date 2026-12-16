@@ -4,6 +4,8 @@
 
 A one-page animated site that walks through this project's findings. 274 weeks of sales are shown as 3D capsules that reshape as you scroll: a revenue ribbon, seasonal tree rings, a discount "sunflower" with the leaked slice pulled out, and platform and country clusters. Masked 2D charts, scroll-filled text and buttons (section dock, chart tabs, discount-cap simulator, product filters, gallery controls, Pause 3D) sit on top.
 
+Every dashboard page has a **Maximize** button. It opens a full-screen viewer at full resolution (1920×1080) with zoom (pinch, double-tap, mouse wheel or the + and − buttons), drag to pan, swipe or arrow keys between pages, thumbnails, a browser full-screen button, and on phones held upright a Rotate button that turns the page sideways to fill the screen.
+
 ## What is in this folder
 
 ```
@@ -12,7 +14,7 @@ website/
 │   ├── index.html
 │   ├── favicon.svg
 │   ├── assets/        # ui.css (Tailwind + DaisyUI), GSAP, ScrollTrigger, SplitText, Lenis, three.js, data.js, fonts/
-│   └── img/           # Power BI dashboard screenshots (WebP)
+│   └── img/           # Power BI dashboard screenshots (WebP); img/full/ holds the full-size pages for the viewer
 ├── src/               # head.html, body.html, app.js: edit these, then rebuild index.html
 ├── dev/               # build scripts (not needed to deploy)
 ├── licenses/          # third-party licences (three.js, Lenis, Unbounded, Manrope)

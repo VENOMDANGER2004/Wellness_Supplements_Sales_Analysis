@@ -204,6 +204,43 @@ main{position:relative;z-index:2}
 .fr img{display:block;width:100%;height:100%;object-fit:cover}
 .fr h3{margin:16px 4px 4px;font-size:clamp(18px,2vw,24px)}
 .fr p{margin:0 4px;color:var(--mute);font-size:15px}
+.fr .im{position:relative;cursor:zoom-in}
+.gmx{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:99px;border:1px solid rgba(255,255,255,.24);background:rgba(4,33,31,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font:600 13px/1 var(--b);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.gmx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fr .im:hover .gmx,.gmx:focus-visible{background:var(--ink);color:#032421;transform:translateY(-2px)}
+.gmx:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+/* dashboard viewer */
+html.lb-on{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:120;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(2,16,15,.97);color:var(--ink);overscroll-behavior:contain}
+.lb[hidden]{display:none}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.lb{background:rgba(2,16,15,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(12px,env(safe-area-inset-top)) var(--g) 10px}
+.lb-t{min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.lb-t b{font:600 clamp(14px,1.7vw,19px)/1.25 var(--d)}
+.lb-t span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.lb-act{display:flex;gap:8px;flex:none}
+.lb .ic{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.lb .ic[hidden]{display:none}
+@media(hover:hover){.lb .ic:hover{background:var(--ink);color:#032421}}
+.lb .ic[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#032421}
+.lb .ic:focus-visible,.lb-th button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.lb .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lb-stage{position:relative;overflow:hidden;display:grid;place-items:center;padding:4px var(--g);touch-action:none;-webkit-user-select:none;user-select:none;cursor:zoom-in}
+.lb-stage.z{cursor:grab}.lb-stage.drag{cursor:grabbing}
+.lb-fig{position:absolute;left:50%;top:50%}
+.lb-fig img{display:block;width:100%;height:100%;border-radius:10px;background:#031a18;box-shadow:0 30px 80px rgba(0,0,0,.5);transform-origin:50% 50%;will-change:transform;pointer-events:none;-webkit-user-drag:none}
+.lb-bot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px var(--g) max(14px,env(safe-area-inset-bottom))}
+.lb-mid{min-width:0;text-align:center}
+.lb-q{margin:0 0 8px;color:var(--mute);font-size:14px}
+.lb-th{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.lb-th::-webkit-scrollbar{display:none}
+.lb-th>:first-child{margin-left:auto}.lb-th>:last-child{margin-right:auto}
+.lb-th button{flex:none;width:72px;aspect-ratio:16/9;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;background:#031a18;cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s}
+.lb-th button.on{opacity:1;border-color:var(--mint)}@media(hover:hover){.lb-th button:hover{opacity:1;border-color:var(--mint)}}
+.lb-th img{display:block;width:100%;height:100%;object-fit:cover}
+.lb-h{margin:8px 0 0;font-size:12px;color:var(--mute)}
+@media(max-width:520px) and (pointer:coarse){#lbIn,#lbOut{display:none}}
+@media(max-width:520px){.lb .ic{width:40px;height:40px}.lb-th{gap:6px}.lb-th button{width:44px;border-radius:6px}.lb-q{font-size:13px}.lb-act{gap:6px}}
 .gb{display:flex;gap:10px;padding:6px var(--g) 0}
 .gb .btn{width:52px;padding:0}
 @media(min-width:900px){.js .gal{padding:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.js .gt{overflow:visible;width:max-content;scroll-snap-type:none;padding-inline:var(--g);gap:36px}.js .fr{width:min(44vw,620px)}.js .gb{display:none}}
@@ -391,13 +428,13 @@ main{position:relative;z-index:2}
 </div></section>
 
 <section id="gallery" class="gal" data-sc="6">
-  <div class="sec-h"><h2 data-split>Five dashboard pages, one story.</h2><p class="lead" style="margin:0">The Power BI report behind the numbers, with four synced slicers and cross-filtering on every page.</p></div>
+  <div class="sec-h"><h2 data-split>Five dashboard pages, one story.</h2><p class="lead" style="margin:0">The Power BI report behind the numbers, with four synced slicers and cross-filtering on every page. Press Maximize on any page to see it full screen.</p></div>
   <div class="gt" id="gt">
-    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 1 · Executive Overview</div></div><div class="im"><img src="img/d1.webp" alt="Executive overview dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Executive overview</h3><p>How big is the business and is it growing?</p></article>
-    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 2 · Trends and seasonality</div></div><div class="im"><img src="img/d2.webp" alt="Trends and seasonality dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Trends and seasonality</h3><p>When does demand peak?</p></article>
-    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 3 · Product and category</div></div><div class="im"><img src="img/d3.webp" alt="Product and category dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Product and category</h3><p>What drives revenue?</p></article>
-    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 4 · Platform and country</div></div><div class="im"><img src="img/d4.webp" alt="Platform and country dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Platform and country</h3><p>Which channel performs best?</p></article>
-    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 5 · Pricing, discounts and returns</div></div><div class="im"><img src="img/d5.webp" alt="Pricing, discounts and returns dashboard page" width="1600" height="900" decoding="async"></div></div><h3>Pricing, discounts and returns</h3><p>Do discounts pay off?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 1 · Executive Overview</div></div><div class="im"><img src="img/d1.webp" alt="Executive overview dashboard page" width="1600" height="900" decoding="async"><button class="gmx" type="button" aria-label="Maximize page 1: Executive overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Maximize</span></button></div></div><h3>Executive overview</h3><p>How big is the business and is it growing?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 2 · Trends and seasonality</div></div><div class="im"><img src="img/d2.webp" alt="Trends and seasonality dashboard page" width="1600" height="900" decoding="async"><button class="gmx" type="button" aria-label="Maximize page 2: Trends and seasonality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Maximize</span></button></div></div><h3>Trends and seasonality</h3><p>When does demand peak?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 3 · Product and category</div></div><div class="im"><img src="img/d3.webp" alt="Product and category dashboard page" width="1600" height="900" decoding="async"><button class="gmx" type="button" aria-label="Maximize page 3: Product and category"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Maximize</span></button></div></div><h3>Product and category</h3><p>What drives revenue?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 4 · Platform and country</div></div><div class="im"><img src="img/d4.webp" alt="Platform and country dashboard page" width="1600" height="900" decoding="async"><button class="gmx" type="button" aria-label="Maximize page 4: Platform and country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Maximize</span></button></div></div><h3>Platform and country</h3><p>Which channel performs best?</p></article>
+    <article class="fr"><div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="input">Page 5 · Pricing, discounts and returns</div></div><div class="im"><img src="img/d5.webp" alt="Pricing, discounts and returns dashboard page" width="1600" height="900" decoding="async"><button class="gmx" type="button" aria-label="Maximize page 5: Pricing, discounts and returns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Maximize</span></button></div></div><h3>Pricing, discounts and returns</h3><p>Do discounts pay off?</p></article>
   </div>
   <div class="gb"><button class="btn btn-outline border-white/30 text-white" id="gprev" aria-label="Previous page">&larr;</button><button class="btn btn-outline border-white/30 text-white" id="gnext" aria-label="Next page">&rarr;</button></div>
 </section>
@@ -432,6 +469,25 @@ main{position:relative;z-index:2}
   </div>
 </section>
 </main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT" hidden>
+  <div class="lb-top">
+    <div class="lb-t"><b id="lbT">Dashboard page</b><span id="lbN"></span></div>
+    <div class="lb-act">
+      <button class="ic" type="button" id="lbOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button class="ic" type="button" id="lbIn" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="ic" type="button" id="lbR" aria-label="Rotate to fill the screen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg></button>
+      <button class="ic" type="button" id="lbFs" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+      <button class="ic" type="button" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbS"><div class="lb-fig" id="lbF"><img id="lbI" alt="" width="1920" height="1080" draggable="false"></div></div>
+  <div class="lb-bot">
+    <button class="ic" type="button" id="lbP" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="lb-mid"><p class="lb-q" id="lbQ"></p><div class="lb-th" id="lbTh"></div><p class="lb-h" id="lbH"></p></div>
+    <button class="ic" type="button" id="lbNx" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div>
 
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
@@ -575,7 +631,7 @@ function initGL(){
   return{a:cur,b:cur,t:0}}
  function covered(){const y=scrollY,vh=innerHeight;return SEC.some(s=>s.op&&s.top<=y+2&&s.bottom>=y+vh-2)}
  o.frame=(dt)=>{
-  if(covered())return;
+  if(S.lb||covered())return;
   const {a,b,t}=pair(),e=ease(t),f=1-e,A=L[a],B=L[b];if(!A)return;
   if(!S.paused)T+=dt;
   const mixv=k=>A[k]*f+B[k]*e;
@@ -686,6 +742,76 @@ function boot(){
    .from('[data-hero]',{y:28,opacity:0,duration:.9,stagger:.1,ease:'power3.out'},.95)
    .to(S,{hero:1,duration:1.6,ease:'back.out(1.3)'},.6);
  gsap.set(pre,{clipPath:'inset(0 0 0% 0)'})}
+
+/* ---------- dashboard viewer: maximize, zoom, swipe ---------- */
+(()=>{const lb=$('#lb'),frs=$$('#gt .fr');if(!lb||!frs.length)return;
+ const pages=frs.map((fr,i)=>({t:$('.mockup-browser-toolbar .input',fr).textContent,q:$('p',fr).textContent,alt:$('.im img',fr).alt,sm:$('.im img',fr).getAttribute('src'),full:'img/full/d'+(i+1)+'.webp'}));
+ const st=$('#lbS'),fig=$('#lbF'),img=$('#lbI'),th=$('#lbTh'),fs=$('#lbFs'),rb=$('#lbR'),root=document.documentElement;
+ let cur=0,s=1,tx=0,ty=0,rot=0,W=0,H=0,opener=null,wentFs=false,shut=null;
+ const touch=matchMedia('(pointer:coarse)').matches;
+ $('#lbH').textContent=touch?'Pinch or double-tap to zoom. Swipe for the next page, or down to close.':'Scroll or double-click to zoom, drag to move. Arrow keys change page, Esc closes.';
+ th.innerHTML=pages.map((p,i)=>'<button type="button" aria-label="Show '+p.t+'"><img src="'+p.sm+'" alt="" width="96" height="54"></button>').join('');
+ const tb=$$('button',th);
+ const apply=anim=>{const o={x:tx,y:ty,scale:s,rotation:rot};if(anim&&!reduce)gsap.to(img,{...o,duration:.35,ease:'power3.out',overwrite:true});else gsap.set(img,o);st.classList.toggle('z',s>1.01)};
+ const lim=()=>{const bw=(rot?H:W)*s,bh=(rot?W:H)*s,mx=Math.max(0,(bw-st.clientWidth)/2),my=Math.max(0,(bh-st.clientHeight)/2);tx=clamp(tx,-mx,mx);ty=clamp(ty,-my,my)};
+ const ctr=()=>{const r=st.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+ const zoomAt=(ns,px,py,anim)=>{ns=clamp(ns,1,4);const [cx,cy]=ctr(),dx=px-cx,dy=py-cy;tx=dx-(ns/s)*(dx-tx);ty=dy-(ns/s)*(dy-ty);s=ns;if(s<1.01){s=1;tx=0;ty=0}lim();apply(anim)};
+ const zc=f=>{const [cx,cy]=ctr();zoomAt(s*f,cx,cy,true)};
+ const reset=anim=>{s=1;tx=0;ty=0;apply(anim)};
+ const fit=()=>{const cs=getComputedStyle(st),pw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ph=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const port=pw<ph*.9;rb.hidden=!port;if(!port)rot=0;rb.setAttribute('aria-pressed',rot?'true':'false');
+  W=Math.max(10,rot?Math.min(ph,pw*16/9):Math.min(pw,ph*16/9));H=W*9/16;
+  Object.assign(fig.style,{width:W+'px',height:H+'px',marginLeft:-W/2+'px',marginTop:-H/2+'px'});lim();apply(false)};
+ const show=(i,dir)=>{const n=pages.length,k=(i%n+n)%n,p=pages[k];cur=k;reset(false);gsap.set(fig,{x:0,y:0,opacity:1});
+  img.src=p.sm;img.alt=p.alt;$('#lbT').textContent=p.t;$('#lbN').textContent=(k+1)+' / '+n;$('#lbQ').textContent=p.q;
+  tb.forEach((b,j)=>{b.classList.toggle('on',j===k);if(j===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  const b=tb[k];th.scrollTo({left:b.offsetLeft-(th.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
+  const hi=new Image();hi.onload=()=>{if(cur===k)img.src=p.full};hi.src=p.full;
+  new Image().src=pages[(k+1)%n].full;
+  if(dir&&!reduce)gsap.fromTo(fig,{xPercent:dir*10,opacity:0},{xPercent:0,opacity:1,duration:.45,ease:'power3.out',overwrite:true})};
+ const others=()=>[...document.body.children].filter(e=>e!==lb&&e.tagName!=='SCRIPT');
+ const open=(i,src)=>{if(!lb.hidden)return;if(shut){shut.kill();shut=null}rot=0;opener=document.activeElement;S.lb=1;if(lenis)lenis.stop();root.classList.add('lb-on');
+  others().forEach(e=>e.inert=true);lb.hidden=false;fit();show(i);$('#lbX').focus({preventScroll:true});
+  if(!reduce){gsap.fromTo(lb,{opacity:0},{opacity:1,duration:.3,ease:'power2.out'});
+   if(src){const a=src.getBoundingClientRect(),b=fig.getBoundingClientRect();if(a.width&&b.width)gsap.fromTo(fig,{x:a.left+a.width/2-(b.left+b.width/2),y:a.top+a.height/2-(b.top+b.height/2),scale:a.width/b.width},{x:0,y:0,scale:1,duration:.65,ease:'expo.out',overwrite:true})}}};
+ const done=()=>{shut=null;lb.hidden=true;gsap.set([lb,fig],{clearProps:'opacity,transform'});others().forEach(e=>e.inert=false);root.classList.remove('lb-on');S.lb=0;
+  if(lenis)lenis.start();if(wentFs&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});wentFs=false;
+  if(opener&&opener.focus)opener.focus({preventScroll:true});opener=null};
+ const close=()=>{if(lb.hidden||shut)return;if(reduce){done();return}shut=gsap.to(lb,{opacity:0,duration:.22,ease:'power1.in',onComplete:done})};
+ frs.forEach((fr,i)=>{const im=$('.im',fr);im.addEventListener('click',()=>open(i,im))});
+ $('#lbX').addEventListener('click',close);$('#lbP').addEventListener('click',()=>show(cur-1,-1));$('#lbNx').addEventListener('click',()=>show(cur+1,1));
+ rb.addEventListener('click',()=>{rot=rot?0:90;s=1;tx=0;ty=0;fit();if(!reduce)gsap.fromTo(fig,{opacity:0},{opacity:1,duration:.35,ease:'power2.out'})});
+ $('#lbIn').addEventListener('click',()=>zc(1.5));$('#lbOut').addEventListener('click',()=>zc(1/1.5));
+ tb.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==cur)show(i,i>cur?1:-1)}));
+ if(document.fullscreenEnabled&&root.requestFullscreen){fs.hidden=false;fs.addEventListener('click',()=>{
+  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});wentFs=false}else root.requestFullscreen().then(()=>{wentFs=true}).catch(()=>{})})}
+ document.addEventListener('fullscreenchange',()=>{fs.setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Full screen');if(!lb.hidden)requestAnimationFrame(()=>{reset(false);fit()})});
+ addEventListener('resize',()=>{if(!lb.hidden){reset(false);fit()}});
+ document.addEventListener('keydown',e=>{if(lb.hidden)return;const k=e.key;
+  if(k==='Escape'){e.preventDefault();close()}else if(k==='ArrowRight'){e.preventDefault();show(cur+1,1)}else if(k==='ArrowLeft'){e.preventDefault();show(cur-1,-1)}
+  else if(k==='+'||k==='='){e.preventDefault();zc(1.5)}else if(k==='-'||k==='_'){e.preventDefault();zc(1/1.5)}else if(k==='0'){e.preventDefault();reset(true)}});
+ st.addEventListener('wheel',e=>{e.preventDefault();zoomAt(s*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),e.clientX,e.clientY,false)},{passive:false});
+ const pts=new Map();let g=null,lastTap=0,lastX=0,lastY=0;
+ st.addEventListener('pointerdown',e=>{if(e.button>0)return;try{st.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1)g={sx:e.clientX,sy:e.clientY,tx,ty,moved:0,swipe:s<=1.01};
+  else if(pts.size===2){const [a,b]=[...pts.values()];gsap.set(fig,{x:0,y:0,opacity:1});g={pinch:1,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),s,tx,ty,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2}}});
+ st.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!g)return;
+  if(g.pinch){if(pts.size<2)return;const [a,b]=[...pts.values()],[cx,cy]=ctr(),ns=clamp(g.s*Math.hypot(a.x-b.x,a.y-b.y)/g.d,1,4),d0x=g.cx-cx,d0y=g.cy-cy,d1x=(a.x+b.x)/2-cx,d1y=(a.y+b.y)/2-cy;
+   tx=d1x-(ns/g.s)*(d0x-g.tx);ty=d1y-(ns/g.s)*(d0y-g.ty);s=ns;lim();apply(false);return}
+  const dx=e.clientX-g.sx,dy=e.clientY-g.sy;g.moved=Math.max(g.moved,Math.hypot(dx,dy));if(g.moved<6)return;st.classList.add('drag');
+  if(g.swipe){const h=Math.abs(dx)>=Math.abs(dy);gsap.set(fig,{x:h?dx:0,y:!h&&dy>0?dy:0,opacity:!h&&dy>0?Math.max(.35,1-dy/500):1});return}
+  tx=g.tx+dx;ty=g.ty+dy;lim();apply(false)});
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(!g){if(!pts.size)st.classList.remove('drag');return}
+  if(g.pinch){if(pts.size===1){const [a]=[...pts.values()];g={sx:a.x,sy:a.y,tx,ty,moved:99,swipe:false}}else{g=null;st.classList.remove('drag')}if(s<1.02)reset(true);return}
+  if(pts.size)return;st.classList.remove('drag');const w=g;g=null;const dx=e.clientX-w.sx,dy=e.clientY-w.sy;
+  if(w.swipe&&w.moved>=6){if(Math.abs(dx)>70&&Math.abs(dx)>=Math.abs(dy))show(cur+(dx<0?1:-1),dx<0?1:-1);
+   else if(dy>110&&Math.abs(dy)>Math.abs(dx))close();else gsap.to(fig,{x:0,y:0,opacity:1,duration:.3,ease:'power3.out'});return}
+  if(w.moved<6&&e.type==='pointerup'){const now=performance.now();
+   if(now-lastTap<320&&Math.hypot(e.clientX-lastX,e.clientY-lastY)<30){lastTap=0;zoomAt(s>1.01?1:2.5,e.clientX,e.clientY,true);return}
+   lastTap=now;lastX=e.clientX;lastY=e.clientY;
+   if(e.target===st&&s<=1.01)setTimeout(()=>{if(lastTap===now)close()},330)}};
+ st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+})();
 }
 
 </script>
