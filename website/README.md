@@ -36,7 +36,7 @@ npm install && npm run css   # only if you add new Tailwind or DaisyUI classes
 
 ## Deploy on Vercel
 
-Import the GitHub repository in Vercel, set **Root Directory** to `website`, keep the framework preset as **Other** with no build command, and deploy. `vercel.json` points Vercel at `public/`.
+Import the GitHub repository in Vercel and deploy. No settings are needed: the `vercel.json` at the repository root copies `website/public` into `dist` and serves it as a static site, so Vercel does not treat the repo as a Python app because of `requirements.txt`. Setting **Root Directory** to `website` also works; then `website/vercel.json` serves `public/`.
 
 ## Libraries
 

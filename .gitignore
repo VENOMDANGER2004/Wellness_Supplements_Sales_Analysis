@@ -14,3 +14,7 @@ Thumbs.db
 
 # Website build tools
 website/dev/node_modules/
+
+# Vercel build output
+dist/
+.vercel/
